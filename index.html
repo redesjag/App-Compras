@@ -1,0 +1,3312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="ImportaPRO"/>
+  <meta name="theme-color" content="#0B0F19"/>
+  <title>ImportaPRO — Gestión de Importaciones Premium</title>
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── SISTEMA DE DISEÑO ULTRA-PREMIUM (Azul Medianoche y Oro Satinado) ── */
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F5E6C3;
+      --gold-dark: #AA8417;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      
+      --bg-dark: #070913;
+      --bg-slate: #0F1322;
+      --bg-slate-light: #181E36;
+      --bg-glass: rgba(24, 30, 54, 0.7);
+      --bg-glass-accent: rgba(212, 175, 55, 0.08);
+      
+      --text-white: #FFFFFF;
+      --text-gray-light: #E2E8F0;
+      --text-gray: #94A3B8;
+      --text-gold: #ECC45C;
+      
+      --border-light: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(212, 175, 55, 0.4);
+      --border-gold: rgba(212, 175, 55, 0.2);
+      
+      --blue: #3B82F6;
+      --green: #10B981;
+      --green-light: rgba(16, 185, 129, 0.1);
+      --green-border: rgba(16, 185, 129, 0.2);
+      --red: #EF4444;
+      --red-light: rgba(239, 68, 68, 0.1);
+      
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      
+      --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(255, 255, 255, 0.05);
+      --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+      --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── APP SHELL CONTENEDOR MÓVIL ── */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-slate) 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      border-left: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+    }
+
+    /* Puntos de luz decorativos de fondo */
+    .app-shell::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── CABECERA PREMIUM ── */
+    .header {
+      background: rgba(15, 19, 34, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: calc(env(safe-area-inset-top, 10px) + 12px) 20px 14px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border-light);
+      z-index: 10;
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--text-white) 30%, var(--text-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .logo span {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
+      -webkit-text-fill-color: var(--gold);
+    }
+
+    .logo-sub {
+      color: var(--text-gray);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Selector de Perfil */
+    .profile-selector-container {
+      position: relative;
+      z-index: 12;
+    }
+
+    .profile-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .profile-badge:active {
+      transform: scale(0.97);
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold);
+    }
+
+    .profile-badge span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-gold);
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--bg-slate-light);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      width: 200px;
+      box-shadow: var(--shadow-premium);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .profile-dropdown.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .profile-item {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-gray-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      transition: var(--transition-fast);
+    }
+
+    .profile-item:last-child {
+      border-bottom: none;
+    }
+
+    .profile-item:hover, .profile-item.active {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--text-gold);
+    }
+
+    .profile-item-action {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-white);
+      border: none;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+    }
+
+    .profile-item-action:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    /* ── ZONA DE CONTENIDO SCROLLABLE ── */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 16px calc(env(safe-area-inset-bottom, 20px) + 80px); /* Espacio para barra navegación */
+      z-index: 1;
+      position: relative;
+    }
+
+    .content-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ── PANEL / PANE DE PESTAÑA ── */
+    .pane {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .pane.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── TÍTULOS Y SECCIONES ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-title svg {
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-gray);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* ── ELEMENTOS DE DISEÑO DE TARJETAS (CARDS) ── */
+    .card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+      opacity: 0.5;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 16px 0;
+    }
+
+    /* ── BANNER EXCEL / COTIZACIONES ── */
+    .excel-badge-top {
+      position: absolute;
+      top: 0;
+      right: 20px;
+      background: rgba(33, 115, 70, 0.2);
+      border: 1px solid rgba(33, 115, 70, 0.4);
+      color: #217346;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* ── FORMULARIOS PREMIUM ── */
+    .field {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+      display: inline-block;
+    }
+
+    .label .dot-blue { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+    .label .dot-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+    input[type=text],
+    input[type=number],
+    input[type=date],
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-white);
+      outline: none;
+      transition: var(--transition-fast);
+      box-shadow: var(--shadow-inset);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-inset), 0 0 8px var(--gold-glow);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .calc-field {
+      width: 100%;
+      background: rgba(212, 175, 55, 0.04);
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text-gold);
+      font-weight: 700;
+      min-height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      letter-spacing: 0.5px;
+    }
+
+    .calc-field-lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-gray);
+      opacity: 0.6;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .row3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ── TOGGLE BUTTONS PREMIUM ── */
+    .toggle-group {
+      display: flex;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-gray);
+      cursor: pointer;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: var(--transition-fast);
+    }
+
+    .toggle-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--bg-dark);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+    }
+
+    /* ── BOTONES DE CONFIRMACIÓN ── */
+    .confirm-wrap {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-gray);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .confirm-btn.si.active {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+    }
+
+    .confirm-btn.no.active {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: var(--red);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.15);
+    }
+
+    /* ── CAPTURA DE FOTOS / CÁMARA PREMIUM ── */
+    .img-zone {
+      width: 100%;
+      min-height: 100px;
+      border: 2px dashed var(--border-light);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .img-zone:active {
+      transform: scale(0.98);
+    }
+
+    .img-zone.has-img {
+      border-style: solid;
+      border-color: var(--gold-dark);
+    }
+
+    .img-zone .iz-icon {
+      font-size: 26px;
+      color: var(--text-gold);
+      opacity: 0.8;
+      transition: var(--transition-fast);
+    }
+
+    .img-zone .iz-label {
+      font-size: 11px;
+      color: var(--text-gray-light);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .img-zone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .img-zone .iz-change {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(7, 9, 19, 0.8);
+      backdrop-filter: blur(4px);
+      color: var(--text-gold);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      padding: 6px;
+      display: none;
+      z-index: 2;
+    }
+
+    .img-zone:hover .iz-change,
+    .img-zone.has-img:active .iz-change {
+      display: block;
+    }
+
+    input[type=file] {
+      display: none;
+    }
+
+    /* ── BOTONES DE ACCIÓN PRINCIPALES ── */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--bg-dark);
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 4px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      color: var(--text-white);
+      box-shadow: none;
+    }
+
+    .btn-outline:active {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ── SECCIÓN DE PERFIL RESUMEN GENERAL ── */
+    .summary-box {
+      background: linear-gradient(135deg, var(--bg-slate-light) 0%, var(--bg-slate) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-premium);
+      position: relative;
+    }
+
+    .summary-box::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .s-label {
+      font-size: 9.5px;
+      color: var(--text-gray);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .s-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-gold);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .s-sub {
+      font-size: 11px;
+      color: var(--text-gray);
+      margin-top: 6px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── GRILLA DE TOTALES ── */
+    .totals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .total-card {
+      background: rgba(15, 19, 34, 0.8);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .total-card.gold-border {
+      border-color: var(--gold-dark);
+      background: rgba(212, 175, 55, 0.02);
+    }
+
+    .t-label {
+      font-size: 9.5px;
+      color: var(--text-gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .t-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .t-val.gold {
+      color: var(--text-gold);
+      font-size: 17px;
+    }
+
+    .prefill-banner {
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #34D399;
+      font-weight: 600;
+      animation: pulseGreen 2.5s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.15); }
+      50% { box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.25); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.15); }
+    }
+
+    /* ── LISTADO DE PRODUCTOS CON CHECKBOX ── */
+    .list-container {
+      margin-bottom: 16px;
+    }
+
+    .list-control-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px 12px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 12px;
+    }
+
+    .list-empty {
+      color: var(--text-gray);
+      font-size: 12px;
+      text-align: center;
+      padding: 24px 0;
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .list-item {
+      background: var(--bg-slate-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-fast);
+    }
+
+    .list-item-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    .list-item-content {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .list-item:active {
+      transform: scale(0.99);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .li-img {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 20px;
+      color: var(--text-gold);
+    }
+
+    .li-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .li-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .li-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .li-ref {
+      font-size: 10px;
+      color: var(--text-gold);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .li-date {
+      font-size: 9px;
+      color: var(--text-gray);
+      font-weight: 500;
+    }
+
+    .li-desc {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 2px 0 6px;
+    }
+
+    .li-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 9.5px;
+      padding: 2.5px 7px;
+      border-radius: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .pill-blue { background: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1.0px solid rgba(59, 130, 246, 0.3); }
+    .pill-gold { background: rgba(212, 175, 55, 0.15); color: var(--text-gold); border: 1.0px solid rgba(212, 175, 55, 0.3); }
+    .pill-green { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1.0px solid rgba(16, 185, 129, 0.3); }
+    .pill-red { background: rgba(239, 68, 68, 0.15); color: #FCA5A5; border: 1.0px solid rgba(239, 68, 68, 0.3); }
+
+    .info-box {
+      background: rgba(59, 130, 246, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--text-gray-light);
+      line-height: 1.6;
+    }
+
+    .info-box strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #60A5FA;
+      margin-bottom: 6px;
+    }
+
+    .info-step {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      align-items: flex-start;
+    }
+
+    .info-step-num {
+      background: #2563EB;
+      color: #fff;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── MODALES ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-slate-light);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-premium);
+      transform: scale(0.9);
+      transition: var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .modal-overlay.show .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 1px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-gray);
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 20px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* ── BARRA DE NAVEGACIÓN BOTTOM BAR ── */
+    .nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(58px + env(safe-area-inset-bottom, 12px));
+      background: rgba(15, 19, 34, 0.96);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-around;
+      padding-top: 6px;
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+      z-index: 10;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-gray);
+      cursor: pointer;
+      width: 70px;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .nav-tab svg {
+      opacity: 0.65;
+      margin-bottom: 3px;
+      transition: var(--transition-fast);
+    }
+
+    .nav-tab span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      transition: var(--transition-fast);
+    }
+
+    .nav-tab.active {
+      color: var(--text-gold);
+    }
+
+    .nav-tab.active svg {
+      opacity: 1;
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 4px var(--gold-glow));
+    }
+
+    .nav-tab.active span {
+      font-weight: 800;
+      color: var(--text-gold);
+    }
+
+    .nav-tab-indicator {
+      position: absolute;
+      top: -6px;
+      width: 30px;
+      height: 2px;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+      border-radius: 2px;
+      opacity: 0;
+      transition: var(--transition-fast);
+    }
+
+    .nav-tab.active .nav-tab-indicator {
+      opacity: 1;
+    }
+
+    /* ── NOTIFICACIONES TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: calc(75px + env(safe-area-inset-bottom, 12px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 19, 34, 0.95);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      color: var(--text-gold);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .icon-svg {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+
+    /* ── ESTILOS EXCLUSIVOS DE IMPRESIÓN (PDF PREMIUM) ── */
+    @media print {
+      body, html {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      .app-shell, .nav-bar, .toast, .modal-overlay, header {
+        display: none !important;
+      }
+      #print-area-wrapper {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 24px !important;
+        font-family: 'Outfit', sans-serif !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-top: 20px !important;
+      }
+      th, td {
+        border: 1.0px solid #CCCCCC !important;
+        padding: 10px !important;
+        text-align: left !important;
+        font-size: 11px !important;
+        color: #000000 !important;
+      }
+      th {
+        background-color: #F3F4F6 !important;
+        font-weight: 700 !important;
+      }
+      img.print-img {
+        width: 60px !important;
+        height: 60px !important;
+        object-fit: cover !important;
+        border-radius: 4px !important;
+        border: 1px solid #CCCCCC !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- APP INTERFACE -->
+  <div class="app-shell">
+
+    <!-- CABECERA -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo-container">
+          <h1 class="logo">IMPORTA<em>PRO</em> <span>v3.0</span></h1>
+          <div class="logo-sub">Gestor de Compras y Fletes</div>
+        </div>
+        <!-- Perfiles dropdown badge -->
+        <div class="profile-selector-container">
+          <button class="profile-badge" id="btn-profile-badge" onclick="toggleProfileDropdown()">
+            <svg class="icon-svg" style="color: var(--gold);" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+            <span id="active-profile-name">Cargando...</span>
+            <svg class="icon-svg" style="width:10px; height:10px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown-menu">
+            <div id="profile-items-list"></div>
+            <button class="profile-item-action" onclick="openCreateProfileModal()">
+              <svg class="icon-svg" style="width:14px; height:14px;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Crear Perfil
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ZONA DE CONTENIDO SCROLLABLE -->
+    <main class="content-area" id="main-content">
+
+      <!-- ══ PESTAÑA 0: CONFIG ══ -->
+      <section class="pane active" id="pane0">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Ajustes logísticos del perfil</div>
+            <h2 class="section-title">
+              <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              Configuración General
+            </h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="excel-badge-top">Excel Fórmulas</span>
+          
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> País Origen</label>
+              <input type="text" id="cfg-pais" placeholder="CHINA" oninput="saveCurrentProfileConfig()"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Moneda Origen</label>
+              <input type="text" id="cfg-moneda" placeholder="RMB" oninput="saveCurrentProfileConfig()"/>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot"></span> TC Origen → USD</label>
+              <input type="number" id="cfg-tc1" value="6.7" step="0.0001" oninput="recalcAndSave()"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot"></span> TC USD → Destino</label>
+              <input type="number" id="cfg-tc2" value="3640" step="0.1" oninput="recalcAndSave()"/>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Moneda Local Destino</label>
+              <input type="text" id="cfg-moneda-dest" placeholder="COP" oninput="saveCurrentProfileConfig()"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-green"></span> Manejo Contenedor (USD)</label>
+              <input type="number" id="cfg-gastos" value="5150" step="10" oninput="recalcAndSave()"/>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-green"></span> Flete por m³ (Calculado USD)</label>
+            <div class="calc-field" id="cfg-flete-m3">
+              <span id="cfg-flete-m3-val">75.7353 USD</span>
+              <span class="calc-field-lbl">Gastos / 68</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box" id="cfg-resumen-box">
+          <div class="s-label">Configuración del Perfil</div>
+          <div class="s-val" id="cfg-resumen-name">CHINA → COP</div>
+          <div class="s-sub" id="cfg-sub-text">TC: 6.7 RMB | Destino: $3,640 COP</div>
+        </div>
+      </section>
+
+      <!-- ══ PESTAÑA 1: PROVEEDOR ══ -->
+      <section class="pane" id="pane1">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Información del fabricante</div>
+            <h2 class="section-title">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Registro Proveedor
+            </h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Nombre de Empresa</label>
+            <input type="text" id="prov-empresa" placeholder="Ej: JAF LTD" oninput="saveCurrentProfileConfig()"/>
+          </div>
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Nombre de Contacto</label>
+            <input type="text" id="prov-contacto" placeholder="Ej: ALBA" oninput="saveCurrentProfileConfig()"/>
+          </div>
+          
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Email</label>
+              <input type="email" id="prov-email" placeholder="ejemplo@proveedor.com" oninput="saveCurrentProfileConfig()"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> WhatsApp / Tel</label>
+              <input type="text" id="prov-tel" placeholder="+86 ..." oninput="saveCurrentProfileConfig()"/>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-green"></span> Tarjeta Cara 1</label>
+              <div class="img-zone" id="zone-tc1" onclick="triggerFileInput('inp-tc1')">
+                <div class="iz-icon">📸</div>
+                <div class="iz-label">Cara 1</div>
+                <div class="iz-change">Cambiar</div>
+              </div>
+              <input type="file" id="inp-tc1" accept="image/*" capture="environment" onchange="processImageUpload(this, 'zone-tc1', 'card1')"/>
+            </div>
+
+            <div class="field">
+              <label class="label"><span class="dot dot-green"></span> Tarjeta Cara 2</label>
+              <div class="img-zone" id="zone-tc2" onclick="triggerFileInput('inp-tc2')">
+                <div class="iz-icon">📸</div>
+                <div class="iz-label">Cara 2</div>
+                <div class="iz-change">Cambiar</div>
+              </div>
+              <input type="file" id="inp-tc2" accept="image/*" capture="environment" onchange="processImageUpload(this, 'zone-tc2', 'card2')"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PESTAÑA 2: COTIZACIÓN ══ -->
+      <section class="pane" id="pane2">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Estimación y costeo unitario</div>
+            <h2 class="section-title">
+              <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Cotización Producto
+            </h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="excel-badge-top">PARTE 2 COTIZACION</span>
+          
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Referencia</label>
+              <input type="text" id="cot-ref" placeholder="TL-20C"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot"></span> Precio Unitario (<span class="lbl-origen-curr">RMB</span>)</label>
+              <input type="number" id="cot-precio" step="0.01" placeholder="8.00" oninput="recalcCotizacion()"/>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Descripción</label>
+            <input type="text" id="cot-desc" placeholder="CINTA ADHESIVA"/>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot"></span> Cant. Unidades / Caja</label>
+              <input type="number" id="cot-cant" value="60" step="1" oninput="recalcCotizacion()"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Unidad de Empaque</label>
+              <select id="cot-unidad">
+                <option value="UNIDAD" selected>Unidad</option>
+                <option value="DOCENA">Docena</option>
+                <option value="PACA">Paca</option>
+                <option value="BOLSA">Bolsa</option>
+                <option value="KILO">Kilo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+          
+          <div class="field">
+            <label class="label"><span class="dot"></span> CBM — Modo de Cálculo</label>
+            <div class="toggle-group">
+              <button class="toggle-btn active" id="btn-cbm-auto" onclick="setSelectCbmMode('auto')">⚙ Automático</button>
+              <button class="toggle-btn" id="btn-cbm-manual" onclick="setSelectCbmMode('manual')">✏ Manual m³</button>
+            </div>
+          </div>
+
+          <!-- Auto CBM -->
+          <div id="cbm-auto-wrap">
+            <label class="label" style="font-size: 10px; margin-bottom: 4px; opacity:0.8;">Dimensiones de Caja (cm)</label>
+            <div class="row3">
+              <div class="field">
+                <input type="number" id="cot-l1" placeholder="Largo" value="90" oninput="recalcCotizacion()"/>
+              </div>
+              <div class="field">
+                <input type="number" id="cot-l2" placeholder="Ancho" value="32" oninput="recalcCotizacion()"/>
+              </div>
+              <div class="field">
+                <input type="number" id="cot-l3" placeholder="Alto" value="32" oninput="recalcCotizacion()"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manual CBM -->
+          <div id="cbm-manual-wrap" style="display:none;">
+            <div class="field">
+              <label class="label" style="font-size: 10px; margin-bottom: 4px; opacity:0.8;">Volumen Directo Caja (m³)</label>
+              <input type="number" id="cot-cbm-manual" step="0.000001" placeholder="0.092160" oninput="recalcCotizacion()"/>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-green"></span> Volumen (CBM m³)</label>
+              <div class="calc-field" id="cot-cbm-val">0.092160 m³</div>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Peso Caja (Kg)</label>
+              <input type="number" id="cot-peso" value="22.5" step="0.1"/>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-green"></span> Flete Est. Unidad (USD)</label>
+              <div class="calc-field" id="cot-flete-val">
+                <span id="cot-flete-usd-num">$0.1163 USD</span>
+                <span class="calc-field-lbl">(CBM*F)*Cant</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-green"></span> Costo Unidad en Destino</label>
+              <div class="calc-field" id="cot-precio-est-val" style="background: rgba(212, 175, 55, 0.08); border-color: var(--gold);">
+                <span id="cot-dest-price-num">$4,769 COP</span>
+                <span class="calc-field-lbl" id="cot-dest-price-formula">((P/TC1)+F)*TC2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-green"></span> Foto de Referencia de Producto</label>
+            <div class="img-zone" id="zone-cot" onclick="triggerFileInput('inp-cot')">
+              <div class="iz-icon">📸</div>
+              <div class="iz-label">Tomar / Subir Foto</div>
+              <div class="iz-change">Cambiar Foto</div>
+            </div>
+            <input type="file" id="inp-cot" accept="image/*" capture="environment" onchange="processImageUpload(this, 'zone-cot', 'product')"/>
+          </div>
+
+          <div class="field">
+            <label class="label"><span class="dot"></span> ¿Confirmar Cantidades y Precio?</label>
+            <div class="confirm-wrap">
+              <button class="confirm-btn si" id="conf-si" onclick="setSelectConfirm('SI')">✓ SÍ</button>
+              <button class="confirm-btn no" id="conf-no" onclick="setSelectConfirm('NO')">✗ NO</button>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" style="margin-top:10px;" onclick="addCotizacionRecord()">
+            <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar a Cotización
+          </button>
+        </div>
+      </section>
+
+      <!-- ══ PESTAÑA 3: COMPRA ══ -->
+      <section class="pane" id="pane3">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Ingreso de orden y empaque</div>
+            <h2 class="section-title">
+              <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.97-1.67L23 6H6"/></svg>
+              Registro de Compra
+            </h2>
+          </div>
+        </div>
+
+        <div class="prefill-banner" id="comp-prefill-banner" style="display:none;">
+          <span style="font-size: 20px;">✅</span>
+          <div style="flex:1;">
+            <div style="font-size: 13px; font-weight: 700; color: #fff;">Datos cargados desde Cotización</div>
+            <div style="font-size: 10.5px; opacity:0.8; font-weight:500;">Completa los campos: Fecha, Bultos y Foto.</div>
+          </div>
+          <button style="background:none; border:none; color:#fff; font-size:18px; font-weight:800; cursor:pointer;" onclick="closePrefillBanner()">×</button>
+        </div>
+
+        <div class="card">
+          <span class="excel-badge-top">PARTE 1 REGISTRO COMPRAS</span>
+          
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Fecha de la Compra</label>
+            <input type="date" id="comp-fecha"/>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Referencia</label>
+              <input type="text" id="comp-ref" placeholder="TL-20C"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot"></span> Precio Unitario (<span class="lbl-origen-curr">RMB</span>)</label>
+              <input type="number" id="comp-precio" step="0.01" placeholder="8.00" oninput="recalcCompraTotal()"/>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Descripción</label>
+            <input type="text" id="comp-desc" placeholder="CINTA ADHESIVA"/>
+          </div>
+
+          <div class="row3">
+            <div class="field" style="grid-column: span 2;">
+              <label class="label"><span class="dot"></span> Unidades por Bulto/Caja</label>
+              <input type="number" id="comp-cant" value="60" oninput="recalcCompraTotal()"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Bultos (Cajas)</label>
+              <input type="number" id="comp-bultos" placeholder="10" oninput="recalcCompraTotal()"/>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-green"></span> Total Compra (<span class="lbl-origen-curr">RMB</span>)</label>
+            <div class="calc-field" id="comp-total-val">
+              <span id="comp-total-num">0.00 RMB</span>
+              <span class="calc-field-lbl">Cant * Precio * Bultos</span>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-green"></span> Foto del Producto Comprado / Caja</label>
+            <div class="img-zone" id="zone-comp" onclick="triggerFileInput('inp-comp')">
+              <div class="iz-icon">📸</div>
+              <div class="iz-label">Tomar / Subir Foto de Caja</div>
+              <div class="iz-change">Cambiar Foto</div>
+            </div>
+            <input type="file" id="inp-comp" accept="image/*" capture="environment" onchange="processImageUpload(this, 'zone-comp', 'purchaseProduct')"/>
+          </div>
+
+          <button class="btn btn-gold" style="margin-top:12px;" onclick="addCompraRecord()">
+            <svg class="icon-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al Listado
+          </button>
+        </div>
+      </section>
+
+      <!-- ══ PESTAÑA 4: LISTADO ══ -->
+      <section class="pane" id="pane4">
+        <div class="section-header">
+          <div>
+            <div class="section-subtitle">Consolidado general e informes</div>
+            <h2 class="section-title">
+              <svg class="icon-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Listados Consolidados
+            </h2>
+          </div>
+        </div>
+
+        <!-- Dashboard Totales consolidados -->
+        <div class="totals-grid">
+          <div class="total-card">
+            <div class="t-label" id="tot-lbl-rmb">Total RMB</div>
+            <div class="t-val gold" id="tot-rmb">¥ 0.00</div>
+          </div>
+          <div class="total-card gold-border">
+            <div class="t-label">Consolidado USD</div>
+            <div class="t-val gold" id="tot-usd">$0.00</div>
+          </div>
+          <div class="total-card">
+            <div class="t-label">Volumen Total</div>
+            <div class="t-val" id="tot-cbm">0.000 m³</div>
+          </div>
+          <div class="total-card">
+            <div class="t-label">Total Bultos / Ítems</div>
+            <div class="t-val" id="tot-items">0 B / 0 U</div>
+          </div>
+        </div>
+
+        <!-- ACCIONES DE EXPORTACIÓN ADICIONALES (PDF & EXCEL RICOS CON FOTO) -->
+        <div class="card" style="border-color: var(--gold-dark); background: rgba(212,175,55,0.02);">
+          <div class="card-title">🧾 Enviar Informes y Listados</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:8px;">
+            <button class="btn btn-green" onclick="openExportConfirmModal('excel')" style="font-size:11px; padding: 10px 6px;">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Excel con Fotos
+            </button>
+            <button class="btn btn-teal" onclick="openExportConfirmModal('pdf')" style="font-size:11px; padding: 10px 6px;">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Guardar en PDF
+            </button>
+          </div>
+          <div style="font-size: 10px; color: var(--text-gray); text-align: center;">
+            El reporte PDF incluye fotos de productos, consolidados y tarjetas de proveedores.
+          </div>
+        </div>
+
+        <!-- Listado de Compras con Borrado Granular -->
+        <div class="card">
+          <h3 class="card-title" style="color: var(--green);">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--green);"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.97-1.67L23 6H6"/></svg>
+            Compras Realizadas
+          </h3>
+          
+          <div class="list-control-bar" id="bar-compras">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-gray); font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="chk-all-compras" onchange="toggleSelectAll('purchases', this.checked)"/>
+              Seleccionar Todo
+            </label>
+            <button class="btn btn-red" id="btn-del-compras" onclick="deleteSelected('purchases')" style="width:auto; padding:6px 12px; font-size:11px; font-weight:700; text-transform:none; border-radius:8px; display:none;">
+              Eliminar (<span id="count-compras">0</span>)
+            </button>
+          </div>
+
+          <div class="list-container" id="list-compras">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+
+        <!-- Listado de Cotizaciones con Borrado Granular -->
+        <div class="card" style="margin-top: 16px;">
+          <h3 class="card-title">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Cotizaciones Registradas
+          </h3>
+
+          <div class="list-control-bar" id="bar-cotizaciones">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-gray); font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="chk-all-cotizaciones" onchange="toggleSelectAll('quotations', this.checked)"/>
+              Seleccionar Todo
+            </label>
+            <button class="btn btn-red" id="btn-del-cotizaciones" onclick="deleteSelected('quotations')" style="width:auto; padding:6px 12px; font-size:11px; font-weight:700; text-transform:none; border-radius:8px; display:none;">
+              Eliminar (<span id="count-cotizaciones">0</span>)
+            </button>
+          </div>
+
+          <div class="list-container" id="list-cotizaciones">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- NAVEGACIÓN BOTTOM BAR -->
+    <nav class="nav-bar">
+      <div class="nav-tab active" id="tab0" onclick="switchActiveTab(0)">
+        <div class="nav-tab-indicator"></div>
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Ajustes</span>
+      </div>
+      <div class="nav-tab" id="tab1" onclick="switchActiveTab(1)">
+        <div class="nav-tab-indicator"></div>
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Fábrica</span>
+      </div>
+      <div class="nav-tab" id="tab2" onclick="switchActiveTab(2)">
+        <div class="nav-tab-indicator"></div>
+        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Cotización</span>
+      </div>
+      <div class="nav-tab" id="tab3" onclick="switchActiveTab(3)">
+        <div class="nav-tab-indicator"></div>
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.97-1.67L23 6H6"/></svg>
+        <span>Compra</span>
+      </div>
+      <div class="nav-tab" id="tab4" onclick="switchActiveTab(4)">
+        <div class="nav-tab-indicator"></div>
+        <svg class="icon-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Listados</span>
+      </div>
+    </nav>
+
+    <!-- NOTIFICACIONES TOAST -->
+    <div class="toast" id="app-toast"></div>
+
+    <!-- MODAL CREACIÓN PERFIL -->
+    <div class="modal-overlay" id="profile-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span>CREAR NUEVO PERFIL</span>
+          <button class="modal-close" onclick="closeCreateProfileModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label"><span class="dot"></span> Nombre del Perfil</label>
+            <input type="text" id="new-profile-name" placeholder="Ej: China a Colombia"/>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> País Origen</label>
+              <input type="text" id="new-profile-pais" placeholder="CHINA"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Moneda Origen</label>
+              <input type="text" id="new-profile-moneda" placeholder="RMB"/>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot"></span> TC Origen→USD</label>
+              <input type="number" id="new-profile-tc1" value="6.7" step="0.0001"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot"></span> TC USD→Destino</label>
+              <input type="number" id="new-profile-tc2" value="3640" step="0.1"/>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Moneda Local Destino</label>
+            <input type="text" id="new-profile-moneda-dest" placeholder="COP"/>
+          </div>
+          <div class="field">
+            <label class="label"><span class="dot dot-green"></span> Gastos Contenedor (USD)</label>
+            <input type="number" id="new-profile-gastos" value="5150"/>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" style="width:auto; padding: 10px 18px;" onclick="closeCreateProfileModal()">Cancelar</button>
+          <button class="btn btn-gold" style="width:auto; padding: 10px 18px;" onclick="createNewProfileRecord()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETALLE / EDICIÓN Y CONFIRMACIÓN DE COTIZACIÓN (ANEXAR DATOS FALTANTES) -->
+    <div class="modal-overlay" id="cot-detail-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span>DETALLE DE COTIZACIÓN</span>
+          <button class="modal-close" onclick="closeCotDetailModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <div style="text-align:center; margin-bottom:14px;">
+            <div id="md-cot-img" style="width:100%; height:140px; border-radius:12px; background:rgba(0,0,0,0.5); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+              <!-- foto -->
+            </div>
+          </div>
+          
+          <div class="row2" style="margin-bottom:10px;">
+            <div>
+              <div style="font-size:9px; color:var(--text-gray); text-transform:uppercase;">Referencia</div>
+              <div style="font-weight:700; font-size:13.5px;" id="md-cot-ref"></div>
+            </div>
+            <div>
+              <div style="font-size:9px; color:var(--text-gray); text-transform:uppercase;">Fábrica / Empresa</div>
+              <div style="font-weight:700; font-size:13.5px;" id="md-cot-empresa"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div style="font-size:9px; color:var(--text-gray); text-transform:uppercase;">Descripción</div>
+            <div style="font-weight:700; font-size:13.5px;" id="md-cot-desc"></div>
+          </div>
+
+          <div class="row3" style="margin-bottom:12px; background:rgba(0,0,0,0.3); padding:8px; border-radius:8px; border:1px solid var(--border-light); text-align:center;">
+            <div>
+              <div style="font-size:8.5px; color:var(--text-gray);">Precio Orig.</div>
+              <div style="font-weight:700; font-size:11.5px; color:var(--text-gold);" id="md-cot-precio"></div>
+            </div>
+            <div>
+              <div style="font-size:8.5px; color:var(--text-gray);">Volumen</div>
+              <div style="font-weight:700; font-size:11.5px;" id="md-cot-cbm"></div>
+            </div>
+            <div>
+              <div style="font-size:8.5px; color:var(--text-gray);">Flete Unit.</div>
+              <div style="font-weight:700; font-size:11.5px; color:var(--text-gold);" id="md-cot-flete"></div>
+            </div>
+          </div>
+
+          <div class="card" style="background: rgba(212, 175, 55, 0.08); border-color: var(--gold-dark); margin-bottom:14px; padding:10px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--text-gold); text-transform:uppercase;">Costo Unidad Destino:</span>
+              <span style="font-size:15px; font-weight:800; color:var(--text-gold);" id="md-cot-precio-est"></span>
+            </div>
+          </div>
+
+          <div class="card-divider" style="margin: 12px 0;"></div>
+          
+          <div style="font-size:11px; font-weight:700; color:var(--text-gold); margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+            <span>🛒</span> ANEXAR DATOS PARA COMPRA
+          </div>
+
+          <div class="field">
+            <label class="label"><span class="dot dot-blue"></span> Fecha de Compra</label>
+            <input type="date" id="md-comp-fecha"/>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label class="label"><span class="dot"></span> Bultos a Pedir</label>
+              <input type="number" id="md-comp-bultos" placeholder="Ej: 10"/>
+            </div>
+            <div class="field">
+              <label class="label"><span class="dot dot-blue"></span> Unidades / Caja</label>
+              <input type="number" id="md-comp-cant" readonly style="opacity:0.6; cursor:not-allowed; background:rgba(0,0,0,0.2);"/>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="display:flex; gap:8px;">
+          <button class="btn btn-red" id="btn-md-cot-delete" style="width:auto; padding: 10px 14px; margin-right:auto;">🗑️</button>
+          <button class="btn btn-outline" style="width:auto; padding: 10px 16px;" onclick="closeCotDetailModal()">Cerrar</button>
+          <button class="btn btn-green" id="btn-md-cot-confirm" style="width:auto; padding: 10px 16px;">✓ Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AREA OCULTA DE IMPRESIÓN (PDF PREMIUM) -->
+  <div id="print-area-wrapper" style="display:none;"></div>
+
+  <!-- MODAL CONFIRMACIÓN DE EXPORTACIÓN -->
+  <div class="modal-overlay" id="export-confirm-modal">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-header">
+        <span id="export-modal-title">CONFIRMAR EXPORTACIÓN</span>
+        <button class="modal-close" onclick="closeExportConfirmModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center; margin-bottom:20px;">
+          <div id="export-modal-icon" style="font-size:52px; margin-bottom:10px; line-height:1;">📊</div>
+          <div id="export-modal-desc" style="font-size:12.5px; color:var(--text-gray); line-height:1.6;"></div>
+        </div>
+        <label style="display:flex; align-items:center; gap:12px; padding:14px 16px; background:rgba(212,175,55,0.06); border-radius:10px; border:1px solid rgba(212,175,55,0.3); cursor:pointer; margin-bottom:4px;">
+          <input type="checkbox" id="chk-include-provider" checked style="width:18px; height:18px; accent-color:var(--gold); cursor:pointer; flex-shrink:0;"/>
+          <div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--text-white);">Incluir datos del proveedor</div>
+            <div style="font-size:10.5px; color:var(--text-gray); margin-top:3px;">Empresa, contacto y fotos de tarjetas de presentación</div>
+          </div>
+        </label>
+      </div>
+      <div class="modal-footer" style="display:flex; gap:8px;">
+        <button class="btn btn-outline" style="width:auto; padding:10px 20px;" onclick="closeExportConfirmModal()">Cancelar</button>
+        <button class="btn btn-gold" style="width:auto; padding:10px 22px; flex:1;" onclick="executeExport()">✓ Generar Documento</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── INDEXEDDB BASE DE DATOS ──
+    const DB_NAME = 'ImportaPRO_DB_v3';
+    const DB_VERSION = 1;
+    let dbInstance = null;
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('profiles')) {
+            db.createObjectStore('profiles', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('quotations')) {
+            db.createObjectStore('quotations', { keyPath: 'id', autoIncrement: true });
+          }
+          if (!db.objectStoreNames.contains('purchases')) {
+            db.createObjectStore('purchases', { keyPath: 'id', autoIncrement: true });
+          }
+        };
+
+        request.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+
+        request.onerror = (e) => {
+          console.error('Error abriendo IndexedDB:', e.target.error);
+          reject(e.target.error);
+        };
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return reject('DB no iniciada');
+        const tx = dbInstance.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPut(storeName, item) {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return reject('DB no iniciada');
+        const tx = dbInstance.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.put(item);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbDelete(storeName, id) {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return reject('DB no iniciada');
+        const tx = dbInstance.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbClearAll() {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) return reject('DB no iniciada');
+        const tx = dbInstance.transaction(['profiles', 'quotations', 'purchases'], 'readwrite');
+        tx.objectStore('profiles').clear();
+        tx.objectStore('quotations').clear();
+        tx.objectStore('purchases').clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // ── ESTADO GLOBAL DE LA APP ──
+    let activeProfile = null;
+    let profilesList = [];
+    let currentCbmMode = 'auto';
+    let currentConfirmValue = '';
+    let currentPrefilledCotRecord = null; // Para cotización -> compra
+
+    // ── NOTIFICACIONES TOAST NATIVAS ──
+    function showNotification(msg) {
+      const toast = document.getElementById('app-toast');
+      toast.innerHTML = `
+        <svg class="icon-svg" viewBox="0 0 24 24" style="color:var(--gold);"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>${msg}</span>
+      `;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // ── FLUJO NAVEGACIÓN ──
+    function switchActiveTab(tabIndex) {
+      document.querySelectorAll('.nav-tab').forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === tabIndex);
+      });
+
+      document.querySelectorAll('.pane').forEach((pane, idx) => {
+        if (idx === tabIndex) {
+          pane.style.display = 'block';
+          setTimeout(() => {
+            pane.classList.add('active');
+          }, 30);
+        } else {
+          pane.classList.remove('active');
+          pane.style.display = 'none';
+        }
+      });
+
+      if (tabIndex === 4) {
+        renderAllListados();
+      }
+    }
+
+    // ── GESTIÓN DE PERFILES ──
+    async function loadAllProfiles() {
+      profilesList = await dbGetAll('profiles');
+      
+      if (profilesList.length === 0) {
+        const defaultProfile = {
+          id: 'perfil_china_colombia',
+          name: 'China a Colombia',
+          pais: 'CHINA',
+          moneda: 'RMB',
+          tc1: 6.7,
+          tc2: 3640,
+          monedaDest: 'COP',
+          gastosContenedor: 5150,
+          empresa: 'JAF LTD',
+          contacto: 'ALBA',
+          email: '',
+          tel: '',
+          card1: '',
+          card2: ''
+        };
+        await dbPut('profiles', defaultProfile);
+        profilesList.push(defaultProfile);
+      }
+
+      const lastActiveId = localStorage.getItem('last_active_profile_id') || profilesList[0].id;
+      activeProfile = profilesList.find(p => p.id === lastActiveId) || profilesList[0];
+      
+      applyActiveProfileToInputs();
+      renderProfileDropdownList();
+    }
+
+    function applyActiveProfileToInputs() {
+      if (!activeProfile) return;
+
+      document.getElementById('active-profile-name').textContent = activeProfile.name;
+      
+      document.getElementById('cfg-pais').value = activeProfile.pais || '';
+      document.getElementById('cfg-moneda').value = activeProfile.moneda || '';
+      document.getElementById('cfg-tc1').value = activeProfile.tc1 || 0;
+      document.getElementById('cfg-tc2').value = activeProfile.tc2 || 0;
+      document.getElementById('cfg-moneda-dest').value = activeProfile.monedaDest || '';
+      document.getElementById('cfg-gastos').value = activeProfile.gastosContenedor || 0;
+
+      document.getElementById('prov-empresa').value = activeProfile.empresa || '';
+      document.getElementById('prov-contacto').value = activeProfile.contacto || '';
+      document.getElementById('prov-email').value = activeProfile.email || '';
+      document.getElementById('prov-tel').value = activeProfile.tel || '';
+
+      showSavedImgInZone('zone-tc1', activeProfile.card1);
+      showSavedImgInZone('zone-tc2', activeProfile.card2);
+
+      document.querySelectorAll('.lbl-origen-curr').forEach(el => {
+        el.textContent = activeProfile.moneda || 'Origen';
+      });
+
+      recalcConfigLogistica();
+    }
+
+    function renderProfileDropdownList() {
+      const container = document.getElementById('profile-items-list');
+      container.innerHTML = '';
+      
+      profilesList.forEach(p => {
+        const el = document.createElement('div');
+        el.className = `profile-item ${p.id === activeProfile.id ? 'active' : ''}`;
+        el.innerHTML = `
+          <span>${p.name}</span>
+          ${p.id === activeProfile.id ? '✓' : ''}
+        `;
+        el.onclick = () => selectActiveProfile(p.id);
+        container.appendChild(el);
+      });
+    }
+
+    function toggleProfileDropdown() {
+      document.getElementById('profile-dropdown-menu').classList.toggle('show');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.profile-selector-container')) {
+        document.getElementById('profile-dropdown-menu').classList.remove('show');
+      }
+    });
+
+    async function selectActiveProfile(profileId) {
+      const selected = profilesList.find(p => p.id === profileId);
+      if (selected) {
+        activeProfile = selected;
+        localStorage.setItem('last_active_profile_id', activeProfile.id);
+        applyActiveProfileToInputs();
+        renderProfileDropdownList();
+        showNotification(`Perfil: ${activeProfile.name}`);
+        document.getElementById('profile-dropdown-menu').classList.remove('show');
+      }
+    }
+
+    function openCreateProfileModal() {
+      document.getElementById('profile-modal').classList.add('show');
+      document.getElementById('profile-dropdown-menu').classList.remove('show');
+    }
+
+    function closeCreateProfileModal() {
+      document.getElementById('profile-modal').classList.remove('show');
+    }
+
+    async function createNewProfileRecord() {
+      const name = document.getElementById('new-profile-name').value.trim();
+      const pais = document.getElementById('new-profile-pais').value.trim().toUpperCase() || 'CHINA';
+      const moneda = document.getElementById('new-profile-moneda').value.trim().toUpperCase() || 'RMB';
+      const tc1 = parseFloat(document.getElementById('new-profile-tc1').value) || 1.0;
+      const tc2 = parseFloat(document.getElementById('new-profile-tc2').value) || 1.0;
+      const monedaDest = document.getElementById('new-profile-moneda-dest').value.trim().toUpperCase() || 'COP';
+      const gastos = parseFloat(document.getElementById('new-profile-gastos').value) || 0;
+
+      if (!name) {
+        alert('Ingresa un nombre para el perfil');
+        return;
+      }
+
+      const newId = 'perfil_' + Date.now();
+      const newProfile = {
+        id: newId,
+        name, pais, moneda, tc1, tc2, monedaDest,
+        gastosContenedor: gastos,
+        empresa: '', contacto: '', email: '', tel: '', card1: '', card2: ''
+      };
+
+      await dbPut('profiles', newProfile);
+      profilesList.push(newProfile);
+      
+      closeCreateProfileModal();
+      selectActiveProfile(newId);
+    }
+
+    async function saveCurrentProfileConfig() {
+      if (!activeProfile) return;
+
+      activeProfile.pais = document.getElementById('cfg-pais').value.trim().toUpperCase();
+      activeProfile.moneda = document.getElementById('cfg-moneda').value.trim().toUpperCase();
+      activeProfile.monedaDest = document.getElementById('cfg-moneda-dest').value.trim().toUpperCase();
+      
+      activeProfile.empresa = document.getElementById('prov-empresa').value.trim();
+      activeProfile.contacto = document.getElementById('prov-contacto').value.trim();
+      activeProfile.email = document.getElementById('prov-email').value.trim();
+      activeProfile.tel = document.getElementById('prov-tel').value.trim();
+
+      await dbPut('profiles', activeProfile);
+
+      document.querySelectorAll('.lbl-origen-curr').forEach(el => {
+        el.textContent = activeProfile.moneda || 'Origen';
+      });
+
+      updateResumenBox();
+    }
+
+    async function recalcAndSave() {
+      if (!activeProfile) return;
+      
+      activeProfile.tc1 = parseFloat(document.getElementById('cfg-tc1').value) || 1.0;
+      activeProfile.tc2 = parseFloat(document.getElementById('cfg-tc2').value) || 1.0;
+      activeProfile.gastosContenedor = parseFloat(document.getElementById('cfg-gastos').value) || 0.0;
+
+      await dbPut('profiles', activeProfile);
+      
+      recalcConfigLogistica();
+      recalcCotizacion();
+    }
+
+    function recalcConfigLogistica() {
+      if (!activeProfile) return;
+
+      const gastos = activeProfile.gastosContenedor || 0;
+      const fleteM3 = gastos / 68;
+      
+      document.getElementById('cfg-flete-m3-val').textContent = fleteM3.toFixed(4) + ' USD';
+      
+      updateResumenBox();
+    }
+
+    function updateResumenBox() {
+      if (!activeProfile) return;
+      
+      const tc2Fmt = activeProfile.tc2.toLocaleString('es-CO');
+      
+      document.getElementById('cfg-resumen-name').textContent = `${activeProfile.pais} → ${activeProfile.monedaDest}`;
+      document.getElementById('cfg-sub-text').textContent = `TC: ${activeProfile.tc1} ${activeProfile.moneda} | Destino: $${tc2Fmt} ${activeProfile.monedaDest}`;
+    }
+
+    // ── CÁLCULO DE CBM ──
+    function setSelectCbmMode(mode) {
+      currentCbmMode = mode;
+      document.getElementById('btn-cbm-auto').classList.toggle('active', mode === 'auto');
+      document.getElementById('btn-cbm-manual').classList.toggle('active', mode === 'manual');
+      
+      document.getElementById('cbm-auto-wrap').style.display = mode === 'auto' ? 'block' : 'none';
+      document.getElementById('cbm-manual-wrap').style.display = mode === 'manual' ? 'block' : 'none';
+      
+      recalcCotizacion();
+    }
+
+    function getSelectedCbm() {
+      if (currentCbmMode === 'manual') {
+        return parseFloat(document.getElementById('cot-cbm-manual').value) || 0.0;
+      }
+      const l1 = parseFloat(document.getElementById('cot-l1').value) || 0.0;
+      const l2 = parseFloat(document.getElementById('cot-l2').value) || 0.0;
+      const l3 = parseFloat(document.getElementById('cot-l3').value) || 0.0;
+      return (l1 * l2 * l3) / 1000000;
+    }
+
+    // ── CÁLCULOS COTIZACIÓN ──
+    function recalcCotizacion() {
+      if (!activeProfile) return;
+
+      const cbm = getSelectedCbm();
+      document.getElementById('cot-cbm-val').textContent = cbm > 0 ? cbm.toFixed(6) + ' m³' : 'Ingrese datos';
+
+      const unitPrice = parseFloat(document.getElementById('cot-precio').value) || 0.0;
+      const cantCaja = parseFloat(document.getElementById('cot-cant').value) || 0.0;
+      
+      const tc1 = activeProfile.tc1 || 1.0;
+      const tc2 = activeProfile.tc2 || 0.0;
+      const fleteM3 = activeProfile.gastosContenedor / 68;
+
+      if (cbm > 0 && cantCaja > 0) {
+        const fleteEstUnidad = (cbm * fleteM3) / cantCaja;
+        document.getElementById('cot-flete-usd-num').textContent = `$${fleteEstUnidad.toFixed(4)} USD`;
+
+        const unitPriceUSD = unitPrice / tc1;
+        const estDestPriceUSD = unitPriceUSD + fleteEstUnidad;
+        const estDestPriceLocal = estDestPriceUSD * tc2;
+
+        const destFmt = activeProfile.monedaDest === 'COP' 
+          ? '$' + Math.round(estDestPriceLocal).toLocaleString('es-CO') 
+          : '$' + estDestPriceLocal.toFixed(2);
+
+        document.getElementById('cot-dest-price-num').textContent = `${destFmt} ${activeProfile.monedaDest}`;
+        document.getElementById('cot-dest-price-formula').textContent = `((Precio/${tc1.toFixed(2)})+F)*${tc2.toLocaleString('es-CO')}`;
+      } else {
+        document.getElementById('cot-flete-usd-num').textContent = '—';
+        document.getElementById('cot-dest-price-num').textContent = '—';
+      }
+    }
+
+    // ── IMAGEN CÁMARA ──
+    function triggerFileInput(inputId) {
+      document.getElementById(inputId).click();
+    }
+
+    function processImageUpload(inputElement, zoneId, targetField) {
+      const file = inputElement.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const rawSrc = e.target.result;
+        compressImgBase64(rawSrc, 800, (compressedSrc) => {
+          showSavedImgInZone(zoneId, compressedSrc);
+          if (targetField === 'card1' || targetField === 'card2') {
+            if (activeProfile) {
+              activeProfile[targetField] = compressedSrc;
+              dbPut('profiles', activeProfile);
+              showNotification('✓ Tarjeta guardada');
+            }
+          } else {
+            document.getElementById(zoneId).dataset.src = compressedSrc;
+            showNotification('✓ Imagen lista');
+          }
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showSavedImgInZone(zoneId, base64Src) {
+      const z = document.getElementById(zoneId);
+      if (base64Src) {
+        z.innerHTML = `
+          <img src="${base64Src}" alt="foto"/>
+          <div class="iz-change">Cambiar Foto</div>
+        `;
+        z.classList.add('has-img');
+        z.dataset.src = base64Src;
+      } else {
+        z.innerHTML = `
+          <div class="iz-icon">📸</div>
+          <div class="iz-label">${zoneId === 'zone-tc1' ? 'Cara 1' : zoneId === 'zone-tc2' ? 'Cara 2' : 'Tomar Foto'}</div>
+          <div class="iz-change">Cambiar</div>
+        `;
+        z.classList.remove('has-img');
+        delete z.dataset.src;
+      }
+    }
+
+    function compressImgBase64(base64Src, maxWidth, callback) {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+        if (width > maxWidth) {
+          height = (maxWidth / width) * height;
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        callback(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.src = base64Src;
+    }
+
+    // ── CONFIRMACIÓN COTIZACIÓN ──
+    function setSelectConfirm(val) {
+      currentConfirmValue = val;
+      document.getElementById('conf-si').classList.toggle('active', val === 'SI');
+      document.getElementById('conf-no').classList.toggle('active', val === 'NO');
+    }
+
+    // ── GUARDAR COTIZACIÓN ──
+    async function addCotizacionRecord() {
+      const ref = document.getElementById('cot-ref').value.trim();
+      const desc = document.getElementById('cot-desc').value.trim();
+      const precio = parseFloat(document.getElementById('cot-precio').value) || 0;
+      const cant = parseInt(document.getElementById('cot-cant').value) || 60;
+      const unidad = document.getElementById('cot-unidad').value;
+      const peso = parseFloat(document.getElementById('cot-peso').value) || 0;
+      const cbm = getSelectedCbm();
+      const img = document.getElementById('zone-cot').dataset.src || '';
+
+      if (!ref && !desc) {
+        alert('Ingresa referencia o descripción');
+        return;
+      }
+
+      if (!activeProfile) return;
+
+      const fleteM3 = activeProfile.gastosContenedor / 68;
+      const fleteEstUnidad = cant > 0 ? (cbm * fleteM3) / cant : 0;
+      const precioEstDest = ((precio / activeProfile.tc1) + fleteEstUnidad) * activeProfile.tc2;
+
+      const newQuote = {
+        profileId: activeProfile.id,
+        ref, desc, precio, cant, unidad, peso, cbm,
+        cbmMode: currentCbmMode,
+        confirmacion: currentConfirmValue,
+        fleteEstUnidad,
+        precioEstDest,
+        empresa: activeProfile.empresa,
+        contacto: activeProfile.contacto,
+        img
+      };
+
+      await dbPut('quotations', newQuote);
+      showNotification('✓ Cotización guardada');
+
+      if (currentConfirmValue === 'SI') {
+        prefillCompraFromCot(newQuote);
+      } else {
+        document.getElementById('cot-ref').value = '';
+        document.getElementById('cot-desc').value = '';
+        document.getElementById('cot-precio').value = '';
+        showSavedImgInZone('zone-cot', '');
+        setSelectConfirm('');
+      }
+    }
+
+    // ── COMPRA PREFILL ──
+    function prefillCompraFromCot(quote) {
+      currentPrefilledCotRecord = quote;
+      
+      document.getElementById('comp-ref').value = quote.ref || '';
+      document.getElementById('comp-desc').value = quote.desc || '';
+      document.getElementById('comp-precio').value = quote.precio || '';
+      document.getElementById('comp-cant').value = quote.cant || '';
+      document.getElementById('comp-unidad').value = quote.unidad || 'UNIDAD';
+      document.getElementById('comp-bultos').value = '';
+
+      showSavedImgInZone('zone-comp', quote.img);
+      recalcCompraTotal();
+
+      document.getElementById('comp-prefill-banner').style.display = 'flex';
+      switchActiveTab(3);
+    }
+
+    function closePrefillBanner() {
+      document.getElementById('comp-prefill-banner').style.display = 'none';
+      currentPrefilledCotRecord = null;
+    }
+
+    function recalcCompraTotal() {
+      const precio = parseFloat(document.getElementById('comp-precio').value) || 0;
+      const cant = parseInt(document.getElementById('comp-cant').value) || 0;
+      const bultos = parseInt(document.getElementById('comp-bultos').value) || 0;
+
+      const total = cant * precio * bultos;
+      const mon = activeProfile ? activeProfile.moneda : 'RMB';
+      document.getElementById('comp-total-num').textContent = `${total.toLocaleString('es-CO')} ${mon}`;
+    }
+
+    // ── GUARDAR COMPRA ──
+    async function addCompraRecord() {
+      const fecha = document.getElementById('comp-fecha').value;
+      const ref = document.getElementById('comp-ref').value.trim();
+      const desc = document.getElementById('comp-desc').value.trim();
+      const precio = parseFloat(document.getElementById('comp-precio').value) || 0;
+      const cant = parseInt(document.getElementById('comp-cant').value) || 0;
+      const bultos = parseInt(document.getElementById('comp-bultos').value) || 0;
+      const unidad = document.getElementById('comp-unidad').value;
+      const img = document.getElementById('zone-comp').dataset.src || '';
+
+      if (!fecha) {
+        alert('Selecciona la fecha');
+        return;
+      }
+      if (!ref && !desc) {
+        alert('Ingresa referencia o descripción');
+        return;
+      }
+      if (bultos <= 0) {
+        alert('Ingresa los bultos comprados');
+        return;
+      }
+
+      let cbmUnit = 0.092160;
+      let pesoUnit = 22.5;
+
+      if (currentPrefilledCotRecord) {
+        cbmUnit = currentPrefilledCotRecord.cbm;
+        pesoUnit = currentPrefilledCotRecord.peso;
+      }
+
+      const total = cant * precio * bultos;
+
+      const newPurchase = {
+        profileId: activeProfile.id,
+        fecha, ref, desc, precio, cant, bultos, unidad, total,
+        cbmUnit,
+        pesoUnit,
+        img,
+        tarjetaCara1: activeProfile.card1 || ''
+      };
+
+      await dbPut('purchases', newPurchase);
+      showNotification('✓ Compra agregada');
+
+      document.getElementById('comp-ref').value = '';
+      document.getElementById('comp-desc').value = '';
+      document.getElementById('comp-precio').value = '';
+      document.getElementById('comp-bultos').value = '';
+      showSavedImgInZone('zone-comp', '');
+      closePrefillBanner();
+
+      switchActiveTab(4);
+    }
+
+    // ── ABRIR DETALLE COTIZACIÓN DESDE LISTA (POPUP DE CONFIRMACIÓN / EDITAR) ──
+    let mdActiveCotRecord = null;
+
+    function openCotDetailModal(quote) {
+      mdActiveCotRecord = quote;
+      
+      document.getElementById('md-cot-ref').textContent = quote.ref || 'SIN REF';
+      document.getElementById('md-cot-empresa').textContent = quote.empresa || 'Fábrica no especificada';
+      document.getElementById('md-cot-desc').textContent = quote.desc || 'Sin descripción';
+      
+      const mon = activeProfile ? activeProfile.moneda : 'RMB';
+      const dest = activeProfile ? activeProfile.monedaDest : 'COP';
+      
+      document.getElementById('md-cot-precio').textContent = `${quote.precio} ${mon}`;
+      document.getElementById('md-cot-cbm').textContent = `${quote.cbm.toFixed(6)} m³`;
+      document.getElementById('md-cot-flete').textContent = `$${quote.fleteEstUnidad.toFixed(4)} USD`;
+      
+      const priceFmt = dest === 'COP' ? '$' + Math.round(quote.precioEstDest).toLocaleString('es-CO') : '$' + quote.precioEstDest.toFixed(2);
+      document.getElementById('md-cot-precio-est').textContent = `${priceFmt} ${dest}`;
+
+      // Configurar inputs de compra
+      document.getElementById('md-comp-fecha').value = new Date().toISOString().split('T')[0];
+      document.getElementById('md-comp-bultos').value = '';
+      document.getElementById('md-comp-cant').value = quote.cant;
+
+      // Foto
+      const imgWrap = document.getElementById('md-cot-img');
+      if (quote.img) {
+        imgWrap.innerHTML = `<img src="${quote.img}" style="width:100%; height:100%; object-fit:cover;"/>`;
+      } else {
+        imgWrap.innerHTML = '<span style="font-size:32px;">🏷️</span>';
+      }
+
+      // Asignar botones dinámicos
+      document.getElementById('btn-md-cot-delete').onclick = () => deleteRecordFromModal('quotations', quote.id);
+      document.getElementById('btn-md-cot-confirm').onclick = () => confirmPurchaseFromModal(quote);
+
+      document.getElementById('cot-detail-modal').classList.add('show');
+    }
+
+    function closeCotDetailModal() {
+      document.getElementById('cot-detail-modal').classList.remove('show');
+      mdActiveCotRecord = null;
+    }
+
+    async function deleteRecordFromModal(storeName, id) {
+      if (confirm('¿Eliminar esta cotización de manera permanente?')) {
+        await dbDelete(storeName, id);
+        closeCotDetailModal();
+        showNotification('🗑️ Cotización eliminada');
+        renderAllListados();
+      }
+    }
+
+    async function confirmPurchaseFromModal(quote) {
+      const fecha = document.getElementById('md-comp-fecha').value;
+      const bultos = parseInt(document.getElementById('md-comp-bultos').value) || 0;
+
+      if (!fecha) {
+        alert('Por favor selecciona la fecha');
+        return;
+      }
+      if (bultos <= 0) {
+        alert('Ingresa un número de bultos superior a cero');
+        return;
+      }
+
+      // Convertir cotización a compra
+      const total = quote.cant * quote.precio * bultos;
+      const newPurchase = {
+        profileId: activeProfile.id,
+        fecha,
+        ref: quote.ref,
+        desc: quote.desc,
+        precio: quote.precio,
+        cant: quote.cant,
+        bultos,
+        unidad: quote.unidad,
+        total,
+        cbmUnit: quote.cbm,
+        pesoUnit: quote.peso,
+        img: quote.img,
+        tarjetaCara1: activeProfile.card1 || ''
+      };
+
+      await dbPut('purchases', newPurchase);
+      
+      // Actualizar la cotización a confirmada "SI" en BD
+      quote.confirmacion = 'SI';
+      await dbPut('quotations', quote);
+
+      closeCotDetailModal();
+      showNotification('✅ Compra confirmada exitosamente');
+      renderAllListados();
+    }
+
+
+    // ── SISTEMA DE CHECKBOXES Y BORRADO SELECCIONADO (MÁXIMA SEGURIDAD) ──
+    let selectedPurchases = new Set();
+    let selectedQuotations = new Set();
+
+    function updateSelectionCount(type) {
+      const isComp = type === 'purchases';
+      const container = isComp ? document.getElementById('list-compras') : document.getElementById('list-cotizaciones');
+      const chks = container.querySelectorAll('.list-item-checkbox');
+      const selectedSet = isComp ? selectedPurchases : selectedQuotations;
+      
+      selectedSet.clear();
+      chks.forEach(c => {
+        if (c.checked) selectedSet.add(parseInt(c.dataset.id));
+      });
+
+      // Actualizar contador y visibilidad del botón de eliminar
+      const countEl = document.getElementById(isComp ? 'count-compras' : 'count-cotizaciones');
+      const btnDel = document.getElementById(isComp ? 'btn-del-compras' : 'btn-del-cotizaciones');
+
+      countEl.textContent = selectedSet.size;
+      btnDel.style.display = selectedSet.size > 0 ? 'block' : 'none';
+    }
+
+    function toggleSelectAll(type, isChecked) {
+      const isComp = type === 'purchases';
+      const container = isComp ? document.getElementById('list-compras') : document.getElementById('list-cotizaciones');
+      const chks = container.querySelectorAll('.list-item-checkbox');
+      
+      chks.forEach(c => {
+        c.checked = isChecked;
+      });
+      
+      updateSelectionCount(type);
+    }
+
+    async function deleteSelected(type) {
+      const isComp = type === 'purchases';
+      const selectedSet = isComp ? selectedPurchases : selectedQuotations;
+
+      if (selectedSet.size === 0) return;
+
+      if (confirm(`¿Estás seguro de eliminar los ${selectedSet.size} registros seleccionados? Esta acción es definitiva.`)) {
+        for (let id of selectedSet) {
+          await dbDelete(type, id);
+        }
+        showNotification('🗑️ Registros seleccionados eliminados');
+        
+        // Reset checkbox de "todos"
+        document.getElementById(isComp ? 'chk-all-compras' : 'chk-all-cotizaciones').checked = false;
+        
+        renderAllListados();
+      }
+    }
+
+
+    // ── RENDERIZAR TABLAS Y CONSOLIDADOS ──
+    async function renderAllListados() {
+      if (!activeProfile) return;
+
+      const allQuotations = await dbGetAll('quotations');
+      const allPurchases = await dbGetAll('purchases');
+
+      const profileQuotes = allQuotations.filter(q => q.profileId === activeProfile.id);
+      const profilePurchases = allPurchases.filter(p => p.profileId === activeProfile.id);
+
+      // Limpiar sets de selección
+      selectedPurchases.clear();
+      selectedQuotations.clear();
+      document.getElementById('chk-all-compras').checked = false;
+      document.getElementById('chk-all-cotizaciones').checked = false;
+      document.getElementById('btn-del-compras').style.display = 'none';
+      document.getElementById('btn-del-cotizaciones').style.display = 'none';
+
+      // Totales
+      let sumRmb = 0;
+      let sumCbm = 0;
+      let sumBultos = 0;
+      let sumItems = 0;
+      let sumPeso = 0;
+
+      profilePurchases.forEach(p => {
+        sumRmb += p.total;
+        sumCbm += p.bultos * p.cbmUnit;
+        sumBultos += p.bultos;
+        sumItems += p.bultos * p.cant;
+        sumPeso += p.bultos * p.pesoUnit;
+      });
+
+      const tc1 = activeProfile.tc1 || 1.0;
+      const fleteM3 = activeProfile.gastosContenedor / 68;
+      
+      const sumCompraUSD = sumRmb / tc1;
+      const sumFleteUSD = sumCbm * fleteM3;
+      const sumConsolidadoUSD = sumCompraUSD + sumFleteUSD;
+
+      const mon = activeProfile.moneda;
+      document.getElementById('tot-lbl-rmb').textContent = `Total ${mon}`;
+      document.getElementById('tot-rmb').textContent = `${mon} ${sumRmb.toLocaleString('es-CO')}`;
+      document.getElementById('tot-usd').textContent = `$${sumConsolidadoUSD.toLocaleString('es-CO', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+      document.getElementById('tot-cbm').textContent = `${sumCbm.toFixed(3)} m³`;
+      document.getElementById('tot-items').textContent = `${sumBultos} B / ${sumItems.toLocaleString('es-CO')} u`;
+
+      // RENDERIZAR COMPRAS
+      const compListWrap = document.getElementById('list-compras');
+      if (profilePurchases.length === 0) {
+        compListWrap.innerHTML = '<div class="list-empty">No hay compras registradas</div>';
+        document.getElementById('bar-compras').style.display = 'none';
+      } else {
+        document.getElementById('bar-compras').style.display = 'flex';
+        compListWrap.innerHTML = '';
+        profilePurchases.forEach(p => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          item.innerHTML = `
+            <input type="checkbox" class="list-item-checkbox" data-id="${p.id}" onchange="updateSelectionCount('purchases')"/>
+            <div class="list-item-content">
+              <div class="li-img">
+                ${p.img ? `<img src="${p.img}"/>` : '📦'}
+              </div>
+              <div class="li-body">
+                <div class="li-header">
+                  <span class="li-ref">${p.ref || 'SIN REF'}</span>
+                  <span class="li-date">${p.fecha}</span>
+                </div>
+                <div class="li-desc">${p.desc || 'Sin descripción'}</div>
+                <div class="li-pills">
+                  <span class="pill pill-green">${p.bultos} Bultos</span>
+                  <span class="pill pill-blue">${p.total.toLocaleString('es-CO')} ${mon}</span>
+                  <span class="pill pill-gold">${(p.bultos * p.cbmUnit).toFixed(3)} m³</span>
+                </div>
+              </div>
+            </div>
+          `;
+          compListWrap.appendChild(item);
+        });
+      }
+
+      // RENDERIZAR COTIZACIONES
+      const cotListWrap = document.getElementById('list-cotizaciones');
+      if (profileQuotes.length === 0) {
+        cotListWrap.innerHTML = '<div class="list-empty">No hay cotizaciones registradas</div>';
+        document.getElementById('bar-cotizaciones').style.display = 'none';
+      } else {
+        document.getElementById('bar-cotizaciones').style.display = 'flex';
+        cotListWrap.innerHTML = '';
+        profileQuotes.forEach(q => {
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          item.innerHTML = `
+            <input type="checkbox" class="list-item-checkbox" data-id="${q.id}" onchange="updateSelectionCount('quotations')"/>
+            <div class="list-item-content">
+              <div class="li-img">
+                ${q.img ? `<img src="${q.img}"/>` : '🏷️'}
+              </div>
+              <div class="li-body">
+                <div class="li-header">
+                  <span class="li-ref">${q.ref || 'SIN REF'}</span>
+                  <span class="li-date">${q.empresa || 'Sin Fábrica'}</span>
+                </div>
+                <div class="li-desc">${q.desc || 'Sin descripción'}</div>
+                <div class="li-pills">
+                  <span class="pill pill-blue">${q.precio} ${mon}</span>
+                  <span class="pill pill-gold">${q.cbm.toFixed(4)} m³</span>
+                  ${q.confirmacion === 'SI' ? '<span class="pill pill-green">Confirmada</span>' : '<span class="pill pill-red">Sin Confirmar</span>'}
+                </div>
+              </div>
+            </div>
+          `;
+          // Tocar contenido abre modal de edición/confirmación
+          item.querySelector('.list-item-content').onclick = () => openCotDetailModal(q);
+          cotListWrap.appendChild(item);
+        });
+      }
+    }
+
+
+    // ── SISTEMA DE CONFIRMACIÓN DE EXPORTACIÓN ──
+    let _pendingExportType = null;
+
+    function openExportConfirmModal(type) {
+      if (!activeProfile) { alert('Selecciona un perfil primero.'); return; }
+      _pendingExportType = type;
+      const isPdf = type === 'pdf';
+      document.getElementById('export-modal-icon').textContent = isPdf ? '📄' : '📊';
+      document.getElementById('export-modal-title').textContent = isPdf ? 'EXPORTAR REPORTE PDF' : 'EXPORTAR EXCEL CON FOTOS';
+      document.getElementById('export-modal-desc').textContent = isPdf
+        ? 'Se generará un reporte ejecutivo completo con compras, cotizaciones y resumen logístico. Podrá guardar el documento como PDF desde el diálogo de impresión que se abrirá.'
+        : 'Se generará un archivo Excel (.xls) con la tabla completa de compras y cotizaciones, incluyendo fotos de cada producto embebidas directamente en las celdas.';
+      document.getElementById('export-confirm-modal').classList.add('active');
+    }
+
+    function closeExportConfirmModal() {
+      document.getElementById('export-confirm-modal').classList.remove('active');
+      _pendingExportType = null;
+    }
+
+    async function executeExport() {
+      const includeProvider = document.getElementById('chk-include-provider').checked;
+      const type = _pendingExportType;
+      closeExportConfirmModal();
+      if (type === 'excel') {
+        await exportDataToExcelRich(includeProvider);
+      } else if (type === 'pdf') {
+        await triggerPDFPrintPreview(includeProvider);
+      }
+    }
+
+
+    // ── EXPORTACIÓN A EXCEL CON FOTOS EMBEBIDAS ──
+    async function exportDataToExcelRich(includeProvider = false) {
+      if (!activeProfile) return;
+
+      const allPurchases = await dbGetAll('purchases');
+      const allQuotations = await dbGetAll('quotations');
+      const filtered = allPurchases.filter(p => p.profileId === activeProfile.id);
+      const quotes = allQuotations.filter(q => q.profileId === activeProfile.id);
+
+      if (filtered.length === 0 && quotes.length === 0) {
+        alert('No hay datos registrados en este perfil para exportar.');
+        return;
+      }
+
+      const mon = activeProfile.moneda;
+      
+      // ── Calcular totales
+      let sumRmb = 0, sumCbm = 0, sumBultos = 0;
+      filtered.forEach(p => {
+        sumRmb += p.total;
+        sumCbm += p.bultos * p.cbmUnit;
+        sumBultos += p.bultos;
+      });
+
+      // ── Sección proveedor (opcional)
+      let providerRows = '';
+      if (includeProvider) {
+        const hasProviderData = activeProfile.empresa || activeProfile.contacto || activeProfile.tel || activeProfile.email || activeProfile.card1 || activeProfile.card2;
+        if (hasProviderData) {
+          providerRows += `
+            <tr><td colspan="9" style="height:14px; border:none;"></td></tr>
+            <tr><td colspan="9" style="background:#EFF6FF; font-weight:bold; font-size:14px; padding:12px 10px; color:#1E40AF; border:1px solid #BFDBFE;">🏪 DATOS DEL PROVEEDOR / FÁBRICA</td></tr>
+            <tr>
+              <td style="font-weight:700; color:#374151; background:#F8FAFC;">Empresa:</td>
+              <td colspan="2">${activeProfile.empresa || '—'}</td>
+              <td style="font-weight:700; color:#374151; background:#F8FAFC;">Contacto:</td>
+              <td colspan="2">${activeProfile.contacto || '—'}</td>
+              <td style="font-weight:700; color:#374151; background:#F8FAFC;">Tel / WhatsApp:</td>
+              <td colspan="2">${activeProfile.tel || '—'}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:#374151; background:#F8FAFC;">Email:</td>
+              <td colspan="8">${activeProfile.email || '—'}</td>
+            </tr>
+          `;
+          if (activeProfile.card1 || activeProfile.card2) {
+            providerRows += `
+              <tr>
+                <td style="font-weight:700; color:#374151; background:#F8FAFC;">Tarjeta 1:</td>
+                <td colspan="3" style="text-align:center; padding:8px;">
+                  ${activeProfile.card1 ? `<img src="${activeProfile.card1}" width="150" height="95" style="border-radius:6px; border:1px solid #DDD;"/>` : '—'}
+                </td>
+                <td style="font-weight:700; color:#374151; background:#F8FAFC;">Tarjeta 2:</td>
+                <td colspan="4" style="text-align:center; padding:8px;">
+                  ${activeProfile.card2 ? `<img src="${activeProfile.card2}" width="150" height="95" style="border-radius:6px; border:1px solid #DDD;"/>` : '—'}
+                </td>
+              </tr>
+            `;
+          }
+        }
+      }
+
+      // ── Sección cotizaciones
+      let quotesRows = '';
+      if (quotes.length > 0) {
+        quotesRows = `
+          <tr><td colspan="9" style="height:18px; border:none;"></td></tr>
+          <tr><td colspan="9" style="background:#EFF6FF; font-weight:bold; font-size:14px; padding:12px 10px; color:#0369A1; border:1px solid #BAE6FD;">🏷️ COTIZACIONES REGISTRADAS</td></tr>
+          <tr>
+            <th>FOTO</th><th>REFERENCIA</th><th colspan="2">DESCRIPCIÓN</th>
+            <th>PRECIO (${mon})</th><th>CBM UNIT.</th>
+            <th>FLETE EST. (USD)</th><th colspan="2">PRECIO DESTINO (${activeProfile.monedaDest})</th>
+          </tr>
+          ${quotes.map(q => `
+            <tr>
+              <td style="text-align:center; padding:6px;">
+                ${q.img ? `<img src="${q.img}" width="70" height="70" style="border-radius:4px; display:block; margin:0 auto;"/>` : '🏷️'}
+              </td>
+              <td style="font-weight:700;">${q.ref}</td>
+              <td colspan="2">${q.desc}</td>
+              <td style="text-align:right;">${q.precio.toFixed(2)}</td>
+              <td style="text-align:right;">${q.cbmUnit}</td>
+              <td style="text-align:right;">$${q.fleteEstUnidad.toFixed(4)}</td>
+              <td colspan="2" style="text-align:right; font-weight:700; color:#B45309;">
+                ${activeProfile.monedaDest === 'COP' ? '$' + Math.round(q.precioEstDest).toLocaleString('es-CO') : '$' + q.precioEstDest.toFixed(2)} ${activeProfile.monedaDest}
+              </td>
+            </tr>
+          `).join('')}
+        `;
+      }   // fin if quotes.length > 0
+
+      // ── Construir HTML COMPLETO sin namespaces MSO
+      // (los namespaces MSO fuerzan el parser XLS antiguo que bloquea imágenes base64)
+      const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th { background-color: #0F1322; color: #FFFFFF; font-weight: bold; border: 1px solid #CCCCCC; padding: 10px 8px; text-align: center; font-size: 11px; }
+    td { border: 1px solid #CCCCCC; padding: 8px; text-align: left; vertical-align: middle; font-size: 11px; }
+    .hdr { font-size: 20px; font-weight: bold; color: #FFFFFF; text-align: center; padding: 18px; background: #0F1322; }
+    .sub { font-size: 11px; color: #555; padding: 8px 10px; background: #F9FAFB; }
+    .total-row { background-color: #FFFBEB; font-weight: bold; }
+    .sec-header { background:#F0FDF4; font-weight:bold; font-size:14px; padding:12px 10px; color:#166534; border:1px solid #BBF7D0; }
+    img { display:block; margin:0 auto; border-radius:4px; }
+  </style>
+</head>
+<body>
+<table>
+  <tr><td colspan="9" class="hdr">REPORTE CONSOLIDADO DE COMPRAS — ${activeProfile.name}</td></tr>
+  <tr>
+    <td colspan="5" class="sub"><b>País:</b> ${activeProfile.pais} &nbsp;|&nbsp; <b>TC:</b> 1 USD = ${activeProfile.tc1} ${mon} &nbsp;|&nbsp; <b>TC Destino:</b> 1 USD = ${activeProfile.tc2.toLocaleString('es-CO')} ${activeProfile.monedaDest}</td>
+    <td colspan="4" class="sub" style="text-align:right;"><b>Fecha:</b> ${new Date().toLocaleDateString('es-CO')}</td>
+  </tr>
+  ${providerRows}
+  <tr><td colspan="9" class="sec-header">📦 COMPRAS REALIZADAS</td></tr>
+  <tr>
+    <th>FOTO</th><th>FECHA</th><th>REFERENCIA</th><th>DESCRIPCIÓN</th>
+    <th>PRECIO (${mon})</th><th>CANT/CAJA</th><th>BULTOS</th>
+    <th>TOTAL (${mon})</th><th>CBM TOTAL (m³)</th>
+  </tr>
+  ${filtered.map(p => {
+    const cbmTotal = (p.bultos * p.cbmUnit);
+    return `
+      <tr>
+        <td style="text-align:center; padding:6px;">
+          ${p.img ? `<img src="${p.img}" width="75" height="75"/>` : '📦'}
+        </td>
+        <td>${p.fecha}</td>
+        <td style="font-weight:bold;">${p.ref}</td>
+        <td>${p.desc}</td>
+        <td style="text-align:right;">${p.precio.toFixed(2)}</td>
+        <td style="text-align:center;">${p.cant}</td>
+        <td style="text-align:center;">${p.bultos}</td>
+        <td style="text-align:right; font-weight:bold;">${p.total.toFixed(2)}</td>
+        <td style="text-align:right;">${cbmTotal.toFixed(6)}</td>
+      </tr>
+    `;
+  }).join('')}
+  <tr class="total-row">
+    <td colspan="6" style="text-align:right; font-weight:bold; padding:10px;">TOTALES CONSOLIDADOS:</td>
+    <td style="text-align:center;">${sumBultos}</td>
+    <td style="text-align:right; color:#B45309;">${sumRmb.toFixed(2)} ${mon}</td>
+    <td style="text-align:right; color:#B45309;">${sumCbm.toFixed(4)} m³</td>
+  </tr>
+  ${quotesRows}
+</table>
+</body>
+</html>`;
+
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Excel_Compras_${activeProfile.name.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0,10)}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 8000);
+      showNotification('📥 Excel con fotos generado exitosamente');
+    }
+
+
+    // ── EXPORTACIÓN A PDF PREMIUM (VENTANA NUEVA + AUTOPRINT) ──
+    async function triggerPDFPrintPreview(includeProvider = false) {
+      if (!activeProfile) return;
+
+      const allPurchases = await dbGetAll('purchases');
+      const allQuotations = await dbGetAll('quotations');
+      const profilePurchases = allPurchases.filter(p => p.profileId === activeProfile.id);
+      const profileQuotes = allQuotations.filter(q => q.profileId === activeProfile.id);
+
+      if (profilePurchases.length === 0 && profileQuotes.length === 0) {
+        alert('No hay datos registrados en este perfil para generar reporte PDF.');
+        return;
+      }
+
+      // ── Calcular totales (variables que faltaban en la versión anterior)
+      let sumRmb = 0, sumCbm = 0, sumBultos = 0, sumPeso = 0;
+      profilePurchases.forEach(p => {
+        sumRmb += p.total;
+        sumCbm += (p.bultos * p.cbmUnit);
+        sumBultos += p.bultos;
+        sumPeso += ((p.peso || 0) * p.bultos);
+      });
+      const fleteUSDTotal = sumCbm * (activeProfile.gastosContenedor / 68);
+      const sumConsolidadoUSD = (sumRmb / activeProfile.tc1) + fleteUSDTotal;
+
+      // Iniciar el HTML consolidado para el reporte de impresión
+      let printContent = `
+        <div style="font-family:'Outfit', sans-serif; color:#000000; background:#FFFFFF; padding:20px;">
+          <!-- Cabecera Ejecutiva -->
+          <div style="border-bottom:3px solid #D4AF37; padding-bottom:12px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              <h1 style="font-size:24px; font-weight:800; letter-spacing:1px; margin:0; color:#0F1322;">IMPORTA<span style="color:#AA8417;">PRO</span> REPORT</h1>
+              <p style="font-size:10px; color:#666666; margin:4px 0 0; text-transform:uppercase; letter-spacing:1px;">Reporte Ejecutivo de Importación</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px; font-weight:700; color:#0F1322;">PERFIL: ${activeProfile.name}</div>
+              <div style="font-size:9.5px; color:#666666; margin-top:2px;">Fecha Reporte: ${new Date().toLocaleDateString('es-CO')}</div>
+            </div>
+          </div>
+
+          <!-- Cuadro de Datos Logísticos de Importación -->
+          <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:20px; margin-bottom:20px;">
+            <div style="border:1px solid #CCCCCC; padding:12px; border-radius:8px; background:#F9FAFB;">
+              <h3 style="font-size:11px; font-weight:700; color:#AA8417; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">⚙️ Configuración y Tasas de Cambio</h3>
+              <table style="width:100%; border:none; margin:0;">
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">País de Origen:</td><td style="border:none; padding:4px 0; font-weight:700;">${activeProfile.pais} (${activeProfile.moneda})</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">TC Moneda Origen → USD:</td><td style="border:none; padding:4px 0; font-weight:700;">1 USD = ${activeProfile.tc1} ${activeProfile.moneda}</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">TC USD → Destino Local:</td><td style="border:none; padding:4px 0; font-weight:700;">1 USD = $${activeProfile.tc2.toLocaleString('es-CO')} ${activeProfile.monedaDest}</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">Flete por Contenedor (m³):</td><td style="border:none; padding:4px 0; font-weight:700; color:#AA8417;">$${(activeProfile.gastosContenedor/68).toFixed(4)} USD / m³</td></tr>
+              </table>
+            </div>
+
+            ${includeProvider ? `
+            <div style="border:1px solid #CCCCCC; padding:12px; border-radius:8px; background:#F9FAFB;">
+              <h3 style="font-size:11px; font-weight:700; color:#AA8417; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">🏪 Datos del Proveedor Registrado</h3>
+              <table style="width:100%; border:none; margin:0;">
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">Empresa Fábrica:</td><td style="border:none; padding:4px 0; font-weight:700;">${activeProfile.empresa || '—'}</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">Contacto:</td><td style="border:none; padding:4px 0; font-weight:700;">${activeProfile.contacto || '—'}</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">WhatsApp / Tel:</td><td style="border:none; padding:4px 0; font-weight:700;">${activeProfile.tel || '—'}</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; font-weight:600; color:#666666;">Email:</td><td style="border:none; padding:4px 0; font-weight:700;">${activeProfile.email || '—'}</td></tr>
+              </table>
+            </div>
+            ` : '<div></div>'}
+          </div>
+
+          <!-- Fotos de las tarjetas de presentación del Proveedor (solo si includeProvider) -->
+          ${(includeProvider && (activeProfile.card1 || activeProfile.card2)) ? `
+            <div style="margin-bottom:24px;">
+              <h3 style="font-size:11px; font-weight:700; color:#0F1322; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">📇 Tarjetas de Presentación Proveedor</h3>
+              <div style="display:flex; gap:20px;">
+                ${activeProfile.card1 ? `<div style="flex:1; border:1px solid #CCCCCC; padding:6px; border-radius:6px; text-align:center;"><img src="${activeProfile.card1}" style="max-width:100%; max-height:100px; border-radius:4px;"/></div>` : ''}
+                ${activeProfile.card2 ? `<div style="flex:1; border:1px solid #CCCCCC; padding:6px; border-radius:6px; text-align:center;"><img src="${activeProfile.card2}" style="max-width:100%; max-height:100px; border-radius:4px;"/></div>` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Sección Compras Realizadas -->
+          ${profilePurchases.length > 0 ? `
+            <div style="margin-bottom:24px;">
+              <h3 style="font-size:12px; font-weight:700; color:#10B981; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">📦 Listado de Compras Consolidadas</h3>
+              <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#F3F4F6;">
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:center; width:65px;">IMAGEN</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px;">FECHA</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px;">REF</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px;">DESCRIPCIÓN</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:right;">PRECIO (${activeProfile.moneda})</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:center;">BULTOS</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:right;">TOTAL (${activeProfile.moneda})</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:right;">CBM TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${profilePurchases.map(p => `
+                    <tr>
+                      <td style="border:1px solid #DDDDDD; padding:4px; text-align:center;">
+                        ${p.img ? `<img src="${p.img}" class="print-img"/>` : '📦'}
+                      </td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px;">${p.fecha}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; font-weight:700;">${p.ref}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px;">${p.desc}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:right;">${p.precio.toFixed(2)}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:center;">${p.bultos}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:right; font-weight:700;">${p.total.toLocaleString()}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:right;">${(p.bultos * p.cbmUnit).toFixed(4)} CBM</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <!-- Sección Cotizaciones -->
+          ${profileQuotes.length > 0 ? `
+            <div style="margin-bottom:24px;">
+              <h3 style="font-size:12px; font-weight:700; color:#06B6D4; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">🏷️ Registro de Cotizaciones</h3>
+              <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#F3F4F6;">
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:center; width:65px;">IMAGEN</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px;">REFERENCIA</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px;">DESCRIPCIÓN</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:right;">PRECIO (${activeProfile.moneda})</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:right;">FLETE UNIT. (USD)</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:right;">EST. DESTINO (${activeProfile.monedaDest})</th>
+                    <th style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:center;">CONFIRMADO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${profileQuotes.map(q => `
+                    <tr>
+                      <td style="border:1px solid #DDDDDD; padding:4px; text-align:center;">
+                        ${q.img ? `<img src="${q.img}" class="print-img"/>` : '🏷️'}
+                      </td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; font-weight:700;">${q.ref}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px;">${q.desc}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:right;">${q.precio.toFixed(2)}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:right;">$${q.fleteEstUnidad.toFixed(4)}</td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10.5px; text-align:right; font-weight:700; color:#AA8417;">
+                        ${activeProfile.monedaDest === 'COP' ? '$' + Math.round(q.precioEstDest).toLocaleString() : '$' + q.precioEstDest.toFixed(2)}
+                      </td>
+                      <td style="border:1px solid #DDDDDD; padding:6px; font-size:10px; text-align:center; font-weight:700; color:${q.confirmacion === 'SI' ? '#10B981' : '#EF4444'}">
+                        ${q.confirmacion}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <!-- Consolidado de Totales Finales -->
+          <div style="border-top:2px solid #D4AF37; padding-top:14px; margin-top:24px; text-align:right; display:flex; justify-content:flex-end;">
+            <div style="width:250px; background:#F9FAFB; border:1px solid #DDDDDD; padding:12px; border-radius:8px;">
+              <table style="width:100%; border:none; margin:0;">
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; color:#666666; font-weight:700;">Bultos Totales:</td><td style="border:none; padding:4px 0; font-weight:800; font-size:12px; text-align:right;">${sumBultos} B</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; color:#666666; font-weight:700;">Volumen Total:</td><td style="border:none; padding:4px 0; font-weight:800; font-size:12px; text-align:right;">${sumCbm.toFixed(3)} m³</td></tr>
+                <tr style="font-size:11px;"><td style="border:none; padding:4px 0; color:#666666; font-weight:700;">Peso Consolidado:</td><td style="border:none; padding:4px 0; font-weight:800; font-size:12px; text-align:right;">${sumPeso.toFixed(1)} Kg</td></tr>
+                <tr style="font-size:12px; border-top:1px solid #DDDDDD;"><td style="border:none; padding:6px 0; color:#10B981; font-weight:700;">Compra (${activeProfile.moneda}):</td><td style="border:none; padding:6px 0; font-weight:800; font-size:13px; color:#10B981; text-align:right;">${activeProfile.moneda} ${sumRmb.toLocaleString()}</td></tr>
+                <tr style="font-size:13px; font-weight:bold; border-top:2px double #D4AF37;"><td style="border:none; padding:6px 0; color:#AA8417;">VALOR FOB + FLETE:</td><td style="border:none; padding:6px 0; font-weight:900; font-size:14px; color:#AA8417; text-align:right;">$${sumConsolidadoUSD.toLocaleString('es-CO', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // ── Abrir en ventana nueva para evitar conflictos con los estilos del app ──
+      // (window.print() directo falla porque el app-shell bloquea el layout de impresión)
+      const fullHTML = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ImportaPRO — Reporte ${activeProfile.name}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Outfit', 'Segoe UI', sans-serif; background: #FFFFFF; color: #0F1322; padding: 24px; }
+    @media print {
+      body { padding: 10px; }
+      @page { margin: 10mm; size: A4; }
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th { background: #0F1322; color: #FFF; font-weight: 700; border: 1px solid #555; padding: 8px 6px; font-size: 10px; text-align: center; }
+    td { border: 1px solid #CCCCCC; padding: 6px 8px; font-size: 10.5px; color: #0F1322; vertical-align: middle; }
+    img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; display: block; margin: 0 auto; }
+    .logo-title { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #0F1322; }
+    .logo-title span { color: #AA8417; }
+    .section-header { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #166534; margin: 20px 0 6px; letter-spacing: 0.5px; border-bottom: 2px solid #D4AF37; padding-bottom: 4px; }
+    .section-header.blue { color: #0369A1; }
+    .section-header.orange { color: #AA8417; }
+    .config-box { border: 1px solid #DDD; border-radius: 6px; padding: 10px 14px; background: #F9FAFB; font-size: 11px; }
+    .config-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .config-label { font-weight: 600; color: #555; }
+    .config-val { font-weight: 700; }
+    .total-box { border: 1px solid #DDD; border-radius: 6px; padding: 12px 14px; background: #FFFBEB; font-size: 11px; text-align: right; min-width: 240px; }
+    .total-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .grand-total { font-size: 15px; font-weight: 900; color: #AA8417; border-top: 2px solid #D4AF37; padding-top: 8px; margin-top: 6px; }
+    .print-btn { display: block; margin: 0 auto 20px; padding: 12px 32px; background: #0F1322; color: #D4AF37; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    @media print { .print-btn { display: none !important; } }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">🖨️ Guardar como PDF</button>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #D4AF37; padding-bottom:14px; margin-bottom:20px;">
+    <div>
+      <div class="logo-title">IMPORTA<span>PRO</span></div>
+      <div style="font-size:10px; color:#666; text-transform:uppercase; letter-spacing:1px; margin-top:3px;">Reporte Ejecutivo de Importación</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:13px; font-weight:700;">PERFIL: ${activeProfile.name}</div>
+      <div style="font-size:10px; color:#666; margin-top:3px;">Fecha: ${new Date().toLocaleDateString('es-CO', {day:'2-digit', month:'long', year:'numeric'})}</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-bottom:20px;">
+    <div class="config-box">
+      <div style="font-size:10px; font-weight:700; color:#AA8417; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">⚙️ Configuración y Tasas de Cambio</div>
+      <div class="config-row"><span class="config-label">País de Origen:</span><span class="config-val">${activeProfile.pais} (${activeProfile.moneda})</span></div>
+      <div class="config-row"><span class="config-label">TC Origen → USD:</span><span class="config-val">1 USD = ${activeProfile.tc1} ${activeProfile.moneda}</span></div>
+      <div class="config-row"><span class="config-label">TC USD → Destino:</span><span class="config-val">1 USD = ${activeProfile.tc2.toLocaleString('es-CO')} ${activeProfile.monedaDest}</span></div>
+      <div class="config-row"><span class="config-label">Gasto Cont. / m³:</span><span class="config-val" style="color:#AA8417;">$${(activeProfile.gastosContenedor/68).toFixed(2)} USD/m³</span></div>
+    </div>
+    ${printContent.includes('Datos del Proveedor') || !includeProvider ? '' : ''}
+    ${ includeProvider ? `
+    <div class="config-box">
+      <div style="font-size:10px; font-weight:700; color:#AA8417; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">🏪 Datos del Proveedor</div>
+      <div class="config-row"><span class="config-label">Empresa:</span><span class="config-val">${activeProfile.empresa || '—'}</span></div>
+      <div class="config-row"><span class="config-label">Contacto:</span><span class="config-val">${activeProfile.contacto || '—'}</span></div>
+      <div class="config-row"><span class="config-label">Tel / WhatsApp:</span><span class="config-val">${activeProfile.tel || '—'}</span></div>
+      <div class="config-row"><span class="config-label">Email:</span><span class="config-val">${activeProfile.email || '—'}</span></div>
+    </div>` : '<div></div>'}
+  </div>
+
+  ${ includeProvider && (activeProfile.card1 || activeProfile.card2) ? `
+  <div style="margin-bottom:20px;">
+    <div style="font-size:10px; font-weight:700; color:#0F1322; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">📇 Tarjetas de Presentación</div>
+    <div style="display:flex; gap:16px;">
+      ${activeProfile.card1 ? `<div style="flex:1; border:1px solid #CCC; padding:6px; border-radius:6px; text-align:center;"><img src="${activeProfile.card1}" style="width:auto; height:90px; max-width:100%; border-radius:4px;"/></div>` : ''}
+      ${activeProfile.card2 ? `<div style="flex:1; border:1px solid #CCC; padding:6px; border-radius:6px; text-align:center;"><img src="${activeProfile.card2}" style="width:auto; height:90px; max-width:100%; border-radius:4px;"/></div>` : ''}
+    </div>
+  </div>` : ''}
+
+  ${ profilePurchases.length > 0 ? `
+  <div class="section-header">📦 Compras Realizadas</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:70px;">IMAGEN</th>
+        <th>FECHA</th><th>REF.</th><th>DESCRIPCIÓN</th>
+        <th>PRECIO (${activeProfile.moneda})</th>
+        <th>BULTOS</th>
+        <th>TOTAL (${activeProfile.moneda})</th>
+        <th>CBM TOTAL</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${profilePurchases.map(p => `
+        <tr>
+          <td style="text-align:center; padding:4px;">${p.img ? `<img src="${p.img}"/>` : '📦'}</td>
+          <td>${p.fecha}</td>
+          <td style="font-weight:700;">${p.ref}</td>
+          <td>${p.desc}</td>
+          <td style="text-align:right;">${p.precio.toFixed(2)}</td>
+          <td style="text-align:center;">${p.bultos}</td>
+          <td style="text-align:right; font-weight:700;">${p.total.toLocaleString('es-CO')}</td>
+          <td style="text-align:right;">${(p.bultos * p.cbmUnit).toFixed(4)} m³</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>` : '' }
+
+  ${ profileQuotes.length > 0 ? `
+  <div class="section-header blue" style="margin-top:24px;">🏷️ Cotizaciones Registradas</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:70px;">IMAGEN</th>
+        <th>REF.</th><th>DESCRIPCIÓN</th>
+        <th>PRECIO (${activeProfile.moneda})</th>
+        <th>FLETE UNIT. (USD)</th>
+        <th>PRECIO DESTINO (${activeProfile.monedaDest})</th>
+        <th>ESTADO</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${profileQuotes.map(q => `
+        <tr>
+          <td style="text-align:center; padding:4px;">${q.img ? `<img src="${q.img}"/>` : '🏷️'}</td>
+          <td style="font-weight:700;">${q.ref}</td>
+          <td>${q.desc}</td>
+          <td style="text-align:right;">${q.precio.toFixed(2)}</td>
+          <td style="text-align:right;">$${q.fleteEstUnidad.toFixed(4)}</td>
+          <td style="text-align:right; font-weight:700; color:#B45309;">
+            ${activeProfile.monedaDest === 'COP' ? '$' + Math.round(q.precioEstDest).toLocaleString('es-CO') : '$' + q.precioEstDest.toFixed(2)} ${activeProfile.monedaDest}
+          </td>
+          <td style="text-align:center; font-weight:700; color:${q.confirmacion === 'SI' ? '#10B981' : '#EF4444'}">${q.confirmacion}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>` : '' }
+
+  <div style="display:flex; justify-content:flex-end; margin-top:24px; border-top:2px solid #D4AF37; padding-top:16px;">
+    <div class="total-box">
+      <div class="total-line"><span style="color:#555; font-weight:600;">Bultos Totales:</span><span style="font-weight:800;">${sumBultos} Bultos</span></div>
+      <div class="total-line"><span style="color:#555; font-weight:600;">Volumen Total:</span><span style="font-weight:800;">${sumCbm.toFixed(3)} m³</span></div>
+      <div class="total-line"><span style="color:#555; font-weight:600;">Peso Total:</span><span style="font-weight:800;">${sumPeso.toFixed(1)} Kg</span></div>
+      <div class="total-line" style="margin-top:6px;"><span style="color:#10B981; font-weight:700;">Compra (${activeProfile.moneda}):</span><span style="font-weight:800; color:#10B981;">${activeProfile.moneda} ${sumRmb.toLocaleString('es-CO')}</span></div>
+      <div class="grand-total total-line"><span>VALOR FOB + FLETE:</span><span>$${sumConsolidadoUSD.toLocaleString('es-CO', {minimumFractionDigits:2, maximumFractionDigits:2})} USD</span></div>
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:9px; color:#999; margin-top:24px; border-top:1px solid #EEE; padding-top:10px;">Generado por ImportaPRO &bull; ${new Date().toISOString()}</div>
+
+  <script>window.onload = function() { window.focus(); }<\/script>
+</body>
+</html>`;
+
+      const pdfBlob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+      const pdfUrl = URL.createObjectURL(pdfBlob);
+      const printWin = window.open(pdfUrl, '_blank', 'width=900,height=750,scrollbars=yes');
+      if (!printWin) {
+        alert('El navegador bloqueó la ventana emergente. Por favor, permite las ventanas emergentes para este sitio y vuelve a intentarlo.');
+        URL.revokeObjectURL(pdfUrl);
+        return;
+      }
+      showNotification('📄 Reporte PDF abierto — usa Ctrl+P para guardar');
+      setTimeout(() => URL.revokeObjectURL(pdfUrl), 30000);
+    }
+
+
+    // ── INICIALIZACIÓN ──
+    window.addEventListener('DOMContentLoaded', async () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('comp-fecha').value = today;
+
+      try {
+        await openDatabase();
+        await loadAllProfiles();
+        showNotification('⚡ Base de datos IndexedDB activa');
+      } catch (err) {
+        console.error('Fallo iniciando IndexedDB. Usando respaldo en memoria:', err);
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('Service Worker registrado con éxito'))
+          .catch(err => console.warn('Error registrando Service Worker:', err));
+      }
+    });
+  </script>
+</body>
+</html>
